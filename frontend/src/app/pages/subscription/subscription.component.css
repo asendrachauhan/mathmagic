@@ -1,0 +1,81 @@
+/* Subscription page specific styles */
+.pricing-card {
+  transition: all 0.3s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-4px);
+}
+
+.most-popular {
+  position: relative;
+  overflow: visible;
+}
+
+.most-popular::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #fbbf24, #f59e0b, #f59e0b, #fbbf24);
+  border-radius: 1.5rem;
+  z-index: -1;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 10px #f59e0b, 0 0 20px #f59e0b, 0 0 30px #f59e0b;
+  }
+  to {
+    box-shadow: 0 0 20px #fbbf24, 0 0 30px #fbbf24, 0 0 40px #fbbf24;
+  }
+}
+
+.feature-table {
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.feature-table th {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-weight: 600;
+}
+
+.feature-table tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.feature-table tr:hover {
+  background-color: #f1f5f9;
+}
+
+.check-icon {
+  color: #10b981;
+  font-weight: bold;
+}
+
+.cross-icon {
+  color: #ef4444;
+  font-weight: bold;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .feature-table {
+    font-size: 0.875rem;
+  }
+
+  .feature-table th,
+  .feature-table td {
+    padding: 0.75rem 0.5rem;
+  }
+}

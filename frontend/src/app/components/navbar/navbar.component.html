@@ -1,0 +1,102 @@
+<nav class="navbar">
+  <!-- LEFT: Logo -->
+  <div class="navbar-left">
+    <div class="logo">
+      <span class="logo-text">MathMagic</span>
+      <div class="sparkles">✨</div>
+    </div>
+  </div>
+
+  <!-- CENTER: Language Controls -->
+  <div class="navbar-center">
+    <div class="language-controls">
+      <button class="language-button" (click)="toggleLanguageDropdown()">
+        <span class="flag">{{ getCurrentLanguage().flag }}</span>
+        <span class="lang-code">{{ getCurrentLanguage().code.substring(0, 2).toUpperCase() }}</span>
+        <span class="dropdown-arrow">▼</span>
+      </button>
+
+      <!-- Language Dropdown -->
+      <div class="language-dropdown" *ngIf="showLanguageDropdown">
+        <div class="dropdown-content">
+          <div
+            class="language-option"
+            *ngFor="let lang of languages"
+            (click)="selectLanguage(lang.code)"
+            [class.active]="lang.code === currentLang">
+            <span class="flag">{{ lang.flag }}</span>
+            <span class="native-name">{{ lang.nativeName }}</span>
+            <span class="english-name">{{ lang.name }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Controls -->
+  <div class="navbar-right">
+    <button class="control-button" (click)="toggleSound()" [title]="soundEnabled ? 'Sound On' : 'Sound Off'">
+      <span class="icon" [class.gold]="soundEnabled" [class.grey]="!soundEnabled">🔊</span>
+    </button>
+
+    <button class="control-button" (click)="toggleVoice()" [title]="voiceEnabled ? 'Voice On' : 'Voice Off'">
+      <span class="icon" [class.gold]="voiceEnabled" [class.grey]="!voiceEnabled">🗣️</span>
+    </button>
+
+    <button class="upgrade-button" (click)="upgrade()">
+      <span class="upgrade-text">⭐ Upgrade</span>
+    </button>
+
+    <!-- Profile Dropdown -->
+    <div class="profile-section" *ngIf="isLoggedIn">
+      <button class="profile-button" (click)="toggleProfileDropdown()">
+        <span class="parent-name">{{ authService.currentParent()?.name || 'Parent' }}</span>
+        <div class="avatar">{{ authService.currentParent()?.name?.charAt(0)?.toUpperCase() || 'P' }}</div>
+      </button>
+
+      <div class="profile-dropdown" *ngIf="showProfileDropdown">
+        <div class="dropdown-content">
+          <div class="profile-option" (click)="goToProfile()">
+            <span class="option-icon">👤</span>
+            <span>Profile</span>
+          </div>
+          <div class="profile-option" (click)="goToSubscription()">
+            <span class="option-icon">💎</span>
+            <span>Subscription</span>
+          </div>
+          <div class="profile-divider"></div>
+
+          <!-- Sound Controls -->
+          <div class="sound-controls">
+            <div class="sound-control-item">
+              <span class="sound-label">🔊 Volume</span>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                [value]="soundService.getMasterVolume() * 100"
+                (input)="onVolumeChange($event)"
+                class="volume-slider"
+              />
+            </div>
+            <div class="sound-control-item">
+              <button class="mute-toggle glass-button" (click)="toggleMute()">
+                <span class="option-icon">{{ soundService.getIsMuted() ? '🔇' : '🔊' }}</span>
+                <span>{{ soundService.getIsMuted() ? 'Unmute' : 'Mute' }}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="profile-divider"></div>
+          <div class="profile-option logout" (click)="logout()">
+            <span class="option-icon">🚪</span>
+            <span>Logout</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Click outside to close dropdowns -->
+<div class="dropdown-overlay" *ngIf="showLanguageDropdown || showProfileDropdown" (click)="closeDropdowns()"></div>

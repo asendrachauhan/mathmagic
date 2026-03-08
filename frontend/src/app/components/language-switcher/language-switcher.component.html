@@ -1,0 +1,41 @@
+<div class="language-switcher" (mouseleave)="closeDropdown()">
+  <button
+    type="button"
+    class="trigger"
+    (click)="toggleDropdown()"
+    aria-haspopup="listbox"
+    [attr.aria-expanded]="isOpen()"
+  >
+    <span class="icon">🌍</span>
+    <span class="label">
+      <span class="flag">{{ getFlag(currentLanguage().code) }}</span>
+      <span class="text">{{ currentLanguage().name }}</span>
+    </span>
+  </button>
+
+  <!-- SOUND TOGGLE BUTTON -->
+  <button
+    type="button"
+    class="sound-toggle"
+    (click)="toggleSound()"
+    [title]="isSoundEnabled() ? 'Mute Sound' : 'Unmute Sound'"
+  >
+    {{ isSoundEnabled() ? '🔊' : '🔇' }}
+  </button>
+
+  <ul *ngIf="isOpen()" class="dropdown" role="listbox">
+    <li
+      *ngFor="let lang of languages()"
+      class="option"
+      role="option"
+      [attr.aria-selected]="lang.code === currentLanguageCode()"
+      (click)="selectLanguage(lang.code)"
+    >
+      <span class="flag">{{ getFlag(lang.code) }}</span>
+      <span class="name">{{ lang.nativeName }} ({{ lang.name }})</span>
+      @if (lang.code === currentLanguageCode()) {
+        <span class="check">✓</span>
+      }
+    </li>
+  </ul>
+</div>

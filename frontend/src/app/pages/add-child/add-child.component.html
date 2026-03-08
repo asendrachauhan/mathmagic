@@ -1,0 +1,96 @@
+<div class="add-child-container">
+  <!-- BACK BUTTON -->
+  <button class="back-btn glass-button" (click)="goBack()">← Back</button>
+
+  <!-- TWINKLING STARS -->
+  <div class="stars-container">
+    <div
+      *ngFor="let star of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]"
+      class="star"
+      [style.left.%]="(star * 5) % 100"
+      [style.top.%]="(star * 7) % 100"
+      [style.animation-delay]="(star * 0.15) + 's'"
+      [style.width.px]="(star % 3) + 1"
+      [style.height.px]="(star % 3) + 1"
+    ></div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="add-child-main">
+    <div class="add-child-card glass-card">
+      <h1 class="add-child-title">{{ 'recruit_wizard' | translate }}</h1>
+      <p class="add-child-subtitle">Create a new hero for the math adventure</p>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        @if (errorMessage) {
+          <div class="error-message">{{ errorMessage }}</div>
+        }
+
+        <div class="form-group">
+          <label class="form-label">{{ 'name' | translate }}</label>
+          <input
+            formControlName="name"
+            type="text"
+            class="form-input glass-input"
+            placeholder="Enter wizard name"
+          />
+          @if (form.get('name')?.invalid && form.get('name')?.touched) {
+            <p class="error-text">Name is required (min 2 characters).</p>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">{{ 'age' | translate }}</label>
+          <input
+            formControlName="age"
+            type="number"
+            min="3"
+            max="15"
+            class="form-input glass-input"
+          />
+          @if (form.get('age')?.invalid && form.get('age')?.touched) {
+            <p class="error-text">Age must be between 3 and 15.</p>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">{{ 'grade' | translate }} Level</label>
+          <select formControlName="grade" class="form-input">
+            @for (g of grades; track g) {
+              <option [value]="g">{{ 'grade' | translate }} {{ g }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">{{ 'language' | translate }}</label>
+          <select formControlName="languagePreference" class="form-input">
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Hinglish">Hinglish</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">{{ 'choose_avatar' | translate }}</label>
+          <div class="avatar-grid">
+            @for (emoji of avatarOptions; track emoji) {
+              <button
+                type="button"
+                (click)="form.patchValue({ avatar: emoji })"
+                class="avatar-btn glass-button"
+                [class.selected]="form.get('avatar')?.value === emoji"
+              >
+                {{ emoji }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <button type="submit" [disabled]="loading" class="submit-btn glass-button">
+          {{ loading ? 'Casting Spell...' : ('join_adventure' | translate) }}
+        </button>
+      </form>
+    </div>
+  </main>
+</div>

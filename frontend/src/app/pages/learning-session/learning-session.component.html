@@ -1,0 +1,212 @@
+<div class="learning-session-container" [class.damage-flash]="showDamageFlash">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="quest-stars">
+      <span *ngFor="let i of [0,1,2,3,4]" class="star" [class.filled]="i < correctCount">
+        {{ i < correctCount ? '⭐' : '☆' }}
+      </span>
+    </div>
+    <div class="points-counter">
+      🪙 {{ points }}
+    </div>
+  </div>
+
+  <!-- BATTLE ARENA -->
+  <div class="battle-arena">
+
+    <!-- LEFT SIDE - Player -->
+    <div class="player-side">
+      <app-wizard-character [mood]="wizardMood"></app-wizard-character>
+      <div class="player-name">Math Wizard</div>
+      <div class="hp-container">
+        <div class="hp-bar green">
+          <div class="hp-fill" [style.width.%]="(playerHp / playerMaxHp) * 100"></div>
+        </div>
+        <div class="hp-text">{{ playerHp }}/{{ playerMaxHp }} HP</div>
+      </div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="battle-center">⚡</div>
+
+    <!-- RIGHT SIDE - Monster -->
+    <div class="monster-side">
+      <div class="monster-emoji" [class.monster-shake]="isCorrect === true">{{ getMonsterEmoji() }}</div>
+      <div class="monster-name">{{ getMonsterName() }}</div>
+      <div class="hp-container">
+        <div class="hp-bar red">
+          <div class="hp-fill" [style.width.%]="(monsterHp / monsterMaxHp) * 100"></div>
+        </div>
+        <div class="hp-text">{{ monsterHp }}/{{ monsterMaxHp }} HP</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY CARD -->
+  <div class="story-card" *ngIf="currentProblem">
+    <div class="story-content">
+      <!-- Image if available -->
+      <div class="story-image" *ngIf="currentProblem.imageUrl">
+        <img [src]="currentProblem.imageUrl" [alt]="currentProblem.story" />
+      </div>
+
+      <!-- Story text with typewriter effect -->
+      <div class="story-text typewriter">{{ currentProblem.story }}</div>
+      <div class="question-text">{{ currentProblem.question }}</div>
+    </div>
+  </div>
+
+  <!-- ANSWER BUTTONS -->
+  <div class="answer-buttons" *ngIf="currentProblem && !selectedOption">
+    <div class="button-grid">
+      <button
+        *ngFor="let option of currentProblem.options; let i = index"
+        class="answer-btn"
+        [class]="'btn-' + ['A', 'B', 'C', 'D'][i]"
+        (click)="selectOption(option)"
+      >
+        <span class="letter-badge">{{ ['A', 'B', 'C', 'D'][i] }}</span>
+        <span class="option-text">{{ option }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- PARTICLE BURST -->
+  <app-particle-burst
+    *ngIf="showParticleBurst"
+    [x]="burstX"
+    [y]="burstY"
+    [trigger]="showParticleBurst"
+  ></app-particle-burst>
+
+  <!-- FEEDBACK -->
+  <div class="feedback-section" *ngIf="selectedOption">
+    <div class="result-message" [class.correct]="isCorrect" [class.incorrect]="!isCorrect">
+      {{ isCorrect ? '🎉 ' + getRandomCorrectMessage() : '❌ ' + getRandomWrongMessage() }}
+    </div>
+
+    <div class="explanation-card">
+      <h4>Explanation:</h4>
+      <p>{{ currentProblem?.explanation }}</p>
+    </div>
+
+    <button class="next-btn" (click)="nextQuestion()">
+      {{ currentIndex < problems.length - 1 ? 'Next Question →' : 'Finish Session →' }}
+    </button>
+  </div>
+
+  <!-- FLOATING POINTS ANIMATION -->
+  <div class="floating-points" *ngIf="floatingPoints" [class.show]="floatingPoints">
+    +10 ⭐
+  </div>
+
+  <!-- LOADING STATE -->
+  <div class="loading-container" *ngIf="loading">
+    <!-- WIZARD WITH ORBITING SPARKLES -->
+    <div class="wizard-loading">
+      <div class="wizard-emoji">🧙</div>
+      <div class="sparkle sparkle-1">✨</div>
+      <div class="sparkle sparkle-2">✨</div>
+      <div class="sparkle sparkle-3">✨</div>
+      <div class="sparkle sparkle-4">✨</div>
+    </div>
+
+    <!-- LOADING TEXT -->
+    <div class="loading-text">{{ currentLoadingText }}</div>
+
+    <!-- MINI GAME -->
+    <div class="mini-game" *ngIf="miniGameActive">
+      <div class="mini-game-title">Tap 1 → 10 while you wait! ⚡</div>
+      <button
+        *ngFor="let number of miniGameNumbers; track by number"
+        class="mini-game-btn"
+        [class]="{ 'correct': number === nextExpected, 'wrong': number !== nextExpected }"
+        [style.top.px]="getRandomPosition().top"
+        [style.left.px]="getRandomPosition().left"
+        (click)="tapMiniGameNumber(number)"
+      >
+        {{ number }}
+      </button>
+      <div class="mini-game-complete" *ngIf="gameScore === 10 && miniGameActive">⚡ Lightning Fast! You're amazing!</div>
+    </div>
+  </div>
+
+  <!-- ERROR STATE -->
+  <div class="error-container" *ngIf="errorMessage">
+    <div class="error-card">
+      <div class="error-emoji">😔</div>
+      <h2>Our wizard tripped!</h2>
+      <p>Even wizards make mistakes sometimes!</p>
+      <button class="retry-btn" (click)="fetchProblems()">🔮 Try Again</button>
+      <a routerLink="/dashboard" class="home-btn">🏠 Go Home</a>
+    </div>
+  </div>
+
+  <!-- SESSION COMPLETE -->
+  <div class="session-complete-overlay" *ngIf="sessionComplete">
+    <!-- CONFETTI -->
+    <div class="confetti-container">
+      <div
+        *ngFor="let piece of confettiPieces"
+        class="confetti-piece"
+        [style.background-color]="piece.color"
+        [style.left.%]="piece.left"
+        [style.animation-delay]="piece.delay + 's'"
+      ></div>
+    </div>
+
+    <!-- CENTER CONTENT -->
+    <div class="celebration-content">
+      <div class="trophy">🏆</div>
+      <h1 class="quest-complete">{{ 'quest_complete' | translate }}</h1>
+      <p class="subtitle">You defeated {{ correctCount }}/5 monsters!</p>
+
+      <!-- STATS GRID -->
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-icon">⚔️</span>
+          <div class="stat-info">
+            <div class="stat-label">{{ 'battles_won' | translate }}</div>
+            <div class="stat-value">{{ correctCount }}</div>
+          </div>
+        </div>
+
+        <div class="stat-item">
+          <span class="stat-icon">⭐</span>
+          <div class="stat-info">
+            <div class="stat-label">{{ 'xp_earned' | translate }}</div>
+            <div class="stat-value">{{ animatedXp }}</div>
+          </div>
+        </div>
+
+        <div class="stat-item">
+          <span class="stat-icon">🔥</span>
+          <div class="stat-info">
+            <div class="stat-label">{{ 'streak' | translate }}</div>
+            <div class="stat-value">{{ summary?.newStreak || 0 }} days</div>
+          </div>
+        </div>
+
+        <div class="stat-item" *ngIf="summary?.sessionBadges?.length">
+          <span class="stat-icon">🏅</span>
+          <div class="stat-info">
+            <div class="stat-label">{{ 'badges' | translate }}</div>
+            <div class="stat-value">{{ getFirstBadge() }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="action-buttons">
+        <button class="play-again-btn" (click)="playAgain()">
+          ⚔️ {{ 'play_again' | translate }}
+        </button>
+        <a routerLink="/dashboard" class="back-to-map-btn">
+          🗺️ {{ 'back_to_map' | translate }}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+

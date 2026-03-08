@@ -1,0 +1,231 @@
+.wizard-character-container {
+  position: relative;
+  display: inline-block;
+  padding: 20px;
+}
+
+.wizard-emoji {
+  font-size: 120px;
+  line-height: 1;
+  display: inline-block;
+  user-select: none;
+}
+
+/* Float Animation for Idle */
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Wiggle Animation for Happy */
+.wiggle-animation {
+  animation: wiggle 0.8s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(-3deg) scale(1.05);
+  }
+  25% {
+    transform: rotate(3deg) scale(1.05);
+  }
+  50% {
+    transform: rotate(-3deg) scale(1.05);
+  }
+  75% {
+    transform: rotate(3deg) scale(1.05);
+  }
+}
+
+/* Droop Animation for Sad */
+.droop-animation {
+  animation: droop 2s ease-in-out infinite;
+}
+
+@keyframes droop {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(10px) rotate(-5deg);
+  }
+}
+
+/* Thinking Animation */
+.thinking-animation {
+  animation: thinking 2.5s ease-in-out infinite;
+}
+
+@keyframes thinking {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  25% {
+    transform: translateY(-5px) scale(1.02);
+  }
+  50% {
+    transform: translateY(0px) scale(1);
+  }
+  75% {
+    transform: translateY(-5px) scale(1.02);
+  }
+}
+
+/* Sparkles */
+.sparkles {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  pointer-events: none;
+}
+
+.sparkle {
+  position: absolute;
+  font-size: 20px;
+  animation: sparkle-float 2s ease-in-out infinite;
+}
+
+.sparkle-1 {
+  top: 10%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.sparkle-2 {
+  top: 5%;
+  right: 15%;
+  animation-delay: 0.3s;
+}
+
+.sparkle-3 {
+  top: 20%;
+  right: 5%;
+  animation-delay: 0.6s;
+}
+
+.sparkle-4 {
+  bottom: 15%;
+  left: 5%;
+  animation-delay: 0.9s;
+}
+
+.sparkle-5 {
+  bottom: 5%;
+  right: 10%;
+  animation-delay: 1.2s;
+}
+
+.sparkle-6 {
+  bottom: 20%;
+  left: 15%;
+  animation-delay: 1.5s;
+}
+
+@keyframes sparkle-float {
+  0%, 100% {
+    opacity: 0;
+    transform: translateY(0px) scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1);
+  }
+}
+
+/* Speech Bubble */
+.speech-bubble {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  border-radius: 20px;
+  padding: 12px 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 2px solid #e5e7eb;
+  min-width: 180px;
+  text-align: center;
+  z-index: 10;
+}
+
+.speech-content {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.speech-tail {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid white;
+}
+
+.speech-tail::before {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: -7px;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 7px solid #e5e7eb;
+}
+
+/* Bounce In Animation */
+.bounce-in {
+  animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .wizard-emoji {
+    font-size: 80px;
+  }
+  
+  .speech-bubble {
+    min-width: 140px;
+    padding: 8px 16px;
+    top: -50px;
+  }
+  
+  .speech-content {
+    font-size: 12px;
+  }
+  
+  .sparkle {
+    font-size: 16px;
+  }
+}

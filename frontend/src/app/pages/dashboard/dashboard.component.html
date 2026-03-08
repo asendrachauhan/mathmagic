@@ -1,0 +1,96 @@
+<div class="dashboard-container">
+  <!-- TWINKLING STARS -->
+  <div class="stars-container">
+    <div
+      *ngFor="let star of stars"
+      class="star"
+      [style.left.%]="star.left"
+      [style.top.%]="star.top"
+      [style.animation-delay]="star.delay + 's'"
+      [style.width.px]="star.size"
+      [style.height.px]="star.size"
+    ></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <button (click)="logout()" class="logout-btn">{{ 'logout' | translate }}</button>
+      <div class="user-info">
+        <span class="welcome-text">{{ 'welcome_back' | translate }}, {{ auth.currentParent()?.name }}!</span>
+      </div>
+      <app-language-switcher class="language-switcher-position"></app-language-switcher>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="dashboard-main">
+    <!-- HEADING -->
+    <div class="page-heading">
+      <h1 class="main-title">⚔️ {{ 'choose_hero' | translate }}</h1>
+      <p class="subtitle">{{ 'select_hero' | translate }}</p>
+    </div>
+
+    <!-- LOADING -->
+    @if (loading) {
+      <div class="loading-container">
+        <div class="loading-spinner">🧮</div>
+        <p>{{ 'loading' | translate }}</p>
+      </div>
+    } @else if (errorMessage) {
+      <div class="error-container">
+        <div class="error-card">
+          <h3>⚠️ Error</h3>
+          <p>{{ errorMessage }}</p>
+        </div>
+      </div>
+    } @else if (children.length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">🧙</div>
+        <h2>No heroes yet!</h2>
+        <p>Recruit your first wizard to begin the adventure</p>
+        <a routerLink="/child/add" class="add-wizard-btn">+ {{ 'recruit_wizard' | translate }}</a>
+      </div>
+    } @else {
+      <!-- CHILD CARDS -->
+      <div class="heroes-grid">
+        @for (child of children; track child._id) {
+          <div class="hero-card">
+            <div class="card-avatar">{{ getAvatarEmoji(child) }}</div>
+            <h3 class="card-name">{{ child.name }}</h3>
+            <div class="character-class">{{ getCharacterClass(child.level) }}</div>
+
+            <!-- STREAK BAR -->
+            <div class="stat-bar">
+              <span class="stat-icon">🔥</span>
+              <div class="bar-container">
+                <div class="bar-fill orange" [style.width.%]="getStreakWidth(child.streak)"></div>
+              </div>
+              <span class="stat-value">{{ child.streak }} {{ 'streak' | translate }}</span>
+            </div>
+
+            <!-- XP BAR -->
+            <div class="stat-bar">
+              <span class="stat-icon">⭐</span>
+              <div class="bar-container">
+                <div class="bar-fill gold" [style.width.%]="getXpWidth(child.points)"></div>
+              </div>
+              <span class="stat-value">{{ child.points }} {{ 'points' | translate }}</span>
+            </div>
+
+            <a [routerLink]="['/learn', child._id]" class="select-hero-btn">
+              {{ 'select_hero' | translate }}
+            </a>
+          </div>
+        }
+      </div>
+
+      <!-- ADD CHILD BUTTON -->
+      <div class="add-hero-section">
+        <a routerLink="/child/add" class="add-wizard-btn">
+          + {{ 'recruit_wizard' | translate }}
+        </a>
+      </div>
+    }
+  </main>
+</div>

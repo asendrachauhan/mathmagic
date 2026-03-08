@@ -1,0 +1,85 @@
+/* Global Button Animations */
+button {
+  transition: transform 0.1s ease;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+button:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+/* Particle Burst Animation */
+@keyframes particle-fade {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+/* Main app styles with navbar padding */
+.main-content {
+  min-height: 100vh;
+  transition: padding-top 0.3s ease;
+}
+
+.main-content.with-navbar {
+  padding-top: 70px; /* Height of navbar */
+}
+
+/* Ensure full height for pages without navbar */
+.main-content:not(.with-navbar) {
+  padding-top: 0;
+}
+
+/* Global styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #0F0528 0%, #1a0f3d 50%, #0F0528 100%);
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Remove default outline for better UX */
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 215, 0, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 215, 0, 0.5);
+}

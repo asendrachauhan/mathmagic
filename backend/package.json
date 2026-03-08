@@ -1,0 +1,38 @@
+{
+  "name": "mathmagic-backend",
+  "version": "1.0.0",
+  "description": "Backend API for the MathMagic children's math learning app.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "math",
+    "learning",
+    "kids",
+    "express",
+    "node",
+    "api"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "*",
+    "bull": "*",
+    "cors": "*",
+    "dotenv": "*",
+    "express": "*",
+    "express-rate-limit": "*",
+    "express-validator": "*",
+    "helmet": "*",
+    "jsonwebtoken": "*",
+    "mongoose": "*",
+    "node-cron": "*",
+    "openai": "*",
+    "razorpay": "*"
+  },
+  "devDependencies": {
+    "nodemon": "*"
+  }
+}

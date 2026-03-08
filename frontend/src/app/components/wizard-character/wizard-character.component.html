@@ -1,0 +1,28 @@
+<div class="wizard-character-container">
+  <!-- Sparkles for happy mood -->
+  <div *ngIf="showSparkles" class="sparkles">
+    <span class="sparkle sparkle-1">✨</span>
+    <span class="sparkle sparkle-2">✨</span>
+    <span class="sparkle sparkle-3">✨</span>
+    <span class="sparkle sparkle-4">✨</span>
+    <span class="sparkle sparkle-5">✨</span>
+    <span class="sparkle sparkle-6">✨</span>
+  </div>
+
+  <!-- Wizard Character -->
+  <div class="wizard-emoji {{ getMoodAnimationClass() }}">
+    {{ currentEmoji }}
+  </div>
+
+  <!-- Speech Bubble -->
+  <div 
+    *ngIf="showSpeechBubble" 
+    class="speech-bubble"
+    [class.bounce-in]="showSpeechBubble"
+  >
+    <div class="speech-content">
+      {{ speechBubbleText }}
+    </div>
+    <div class="speech-tail"></div>
+  </div>
+</div>

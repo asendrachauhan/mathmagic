@@ -1,0 +1,5 @@
+<app-three-bg></app-three-bg>
+<app-navbar *ngIf="isLoggedIn()"></app-navbar>
+<main class="main-content" [class.with-navbar]="isLoggedIn()">
+  <router-outlet />
+</main>

@@ -1,0 +1,95 @@
+<div class="min-h-screen bg-gradient-to-br from-violet-50 via-amber-50 to-emerald-50">
+  <header class="bg-white/80 border-b border-purple-100 px-6 py-4">
+    <div class="max-w-5xl mx-auto flex items-center gap-4">
+      <a routerLink="/dashboard" class="text-gray-500 hover:text-gray-700">← Back</a>
+      <span
+        class="text-xl font-bold bg-gradient-to-r from-purple-600 to-amber-500 bg-clip-text text-transparent"
+        >MathMagic</span
+      >
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-8">
+    @if (loading) {
+      <div class="text-center py-12 text-gray-500">Loading…</div>
+    } @else if (errorMessage) {
+      <div class="p-4 rounded-xl bg-red-50 text-red-700">{{ errorMessage }}</div>
+    } @else if (child) {
+      <section class="bg-white rounded-3xl shadow-lg p-8 border border-purple-100 mb-8">
+        <div class="flex flex-col md:flex-row gap-6 items-center">
+          <div class="text-7xl md:text-8xl">
+            {{ getAvatarEmoji(child) }}
+          </div>
+          <div class="flex-1">
+            <h1 class="text-3xl font-bold text-gray-800 mb-1">
+              {{ child.name }}
+            </h1>
+            <p class="text-gray-600 mb-3">Grade {{ child.grade }}</p>
+            <div class="flex flex-wrap gap-3 items-center mb-4">
+              <span
+                class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold"
+                >{{ child.level }}</span
+              >
+              <span class="text-orange-500 text-sm">🔥 Streak: {{ child.streak }}</span>
+              <span class="text-purple-600 text-sm">⭐ Points: {{ child.points }}</span>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs text-gray-500 mb-1">
+                <span>Progress to next level</span>
+                <span>{{ levelProgress(child) }}%</span>
+              </div>
+              <div class="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
+                <div
+                  class="h-3 rounded-full bg-gradient-to-r from-purple-500 via-amber-400 to-emerald-400"
+                  [style.width.%]="levelProgress(child)"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 text-center">
+          <a
+            [routerLink]="['/learn', child._id]"
+            class="inline-block px-10 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold shadow-lg hover:shadow-xl transition"
+          >
+            Start Learning
+          </a>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-3xl shadow-lg p-8 border border-purple-100">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Badge collection</h2>
+        <div class="grid sm:grid-cols-3 gap-4">
+          @for (badge of allBadges; track badge) {
+            <div
+              class="p-4 rounded-2xl border flex flex-col items-center text-center"
+              [class.border-emerald-400]="hasBadge(badge)"
+              [class.bg-emerald-50]="hasBadge(badge)"
+              [class.border-gray-200]="!hasBadge(badge)"
+              [class.bg-gray-50]="!hasBadge(badge)"
+            >
+              <div class="text-3xl mb-2">
+                @switch (badge) {
+                  @case ('First Step') { 🌱 }
+                  @case ('On Fire') { 🔥 }
+                  @case ('Week Warrior') { 📅 }
+                  @case ('Perfect Score') { 🏅 }
+                  @case ('Speed Demon') { ⚡ }
+                  @case ('Century Club') { 💯 }
+                  @default { ⭐ }
+                }
+              </div>
+              <div class="font-semibold text-gray-800 mb-1">{{ badge }}</div>
+              <div class="text-xs" [class.text-emerald-700]="hasBadge(badge)" [class.text-gray-400]="!hasBadge(badge)">
+                {{ hasBadge(badge) ? 'Unlocked' : 'Locked' }}
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    }
+  </main>
+</div>
+
